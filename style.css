@@ -47,6 +47,8 @@
   --footer-line: oklch(52% 0.02 74);
   --selection: oklch(84% 0.045 74);
   --field-line: oklch(58% 0.02 66);
+  --field-bg: oklch(98.9% 0.003 75);
+  /* fondo dei campi, appena più chiaro della pagina */
   /* bordo dei campi: contrasto 3:1 sul fondo */
   --error: oklch(50% 0.13 32);
 
@@ -682,12 +684,35 @@ p {
 }
 
 /* ---------- Modulo contatti ---------- */
+/* Contatti: titolo e testo a sinistra; il modulo parte subito accanto,
+   così sotto il titolo non resta una colonna vuota */
+.page-head--contact {
+  row-gap: var(--space-7);
+  padding-top: clamp(3rem, 7vw, 6rem);
+  padding-bottom: var(--section);
+}
+
+.page-head--contact .page-head-copy {
+  grid-column: 1 / span 5;
+  align-self: start;
+}
+
+.contact-text {
+  max-width: 34ch;
+  margin-top: var(--space-5);
+  font-size: var(--step-1);
+  line-height: 1.6;
+}
+
+.contact-panel {
+  grid-column: 7 / -1;
+}
+
 .contact-form {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-6) clamp(1.5rem, 3vw, 2.5rem);
+  gap: var(--space-5) clamp(1rem, 2vw, 1.5rem);
   max-width: 44rem;
-  margin-top: clamp(2.5rem, 5vw, 3.5rem);
 }
 
 .field {
@@ -705,23 +730,23 @@ p {
 .field label {
   font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--ink-soft);
+  color: var(--ink);
 }
 
+/* Campi con bordo su tutti i lati: si vede subito dove scrivere */
 .field input,
 .field textarea {
   width: 100%;
   margin: 0;
-  padding: var(--space-3) 0;
-  border: 0;
-  border-bottom: 1px solid var(--field-line);
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--field-line);
   border-radius: 0;
-  background: transparent;
+  background: var(--field-bg);
   color: var(--ink);
   font: inherit;
-  font-size: var(--step-1);
+  font-size: var(--step-0);
   line-height: 1.5;
   transition: border-color var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out);
   /* con il focus il campo resta sotto l'header fisso, etichetta compresa */
@@ -729,32 +754,34 @@ p {
 }
 
 .field textarea {
-  min-height: 9.5rem;
+  min-height: 11rem;
   resize: vertical;
 }
 
 .field input:hover,
 .field textarea:hover {
-  border-bottom-color: var(--ink-soft);
+  border-color: var(--ink-soft);
 }
 
-.field input:focus-visible,
-.field textarea:focus-visible {
+/* con il focus il bordo diventa scuro e doppio */
+.field input:focus,
+.field textarea:focus {
   outline: none;
-  border-bottom-color: var(--ink);
-  box-shadow: 0 1px 0 var(--ink);
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
 }
 
-.field [aria-invalid="true"] {
-  border-bottom-color: var(--error);
+.field [aria-invalid="true"],
+.field [aria-invalid="true"]:hover {
+  border-color: var(--error);
 }
 
-.field [aria-invalid="true"]:focus-visible {
-  box-shadow: 0 1px 0 var(--error);
+.field [aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 1px var(--error);
 }
 
 .field input:-webkit-autofill {
-  -webkit-box-shadow: 0 0 0 100px var(--canvas) inset;
+  -webkit-box-shadow: 0 0 0 100px var(--field-bg) inset;
   -webkit-text-fill-color: var(--ink);
 }
 
@@ -781,20 +808,41 @@ p {
   gap: var(--space-4) var(--space-6);
 }
 
-button.cta {
-  margin-top: 0;
-  padding: 0;
-  border: 0;
-  border-bottom: 1px solid currentColor;
+/* Pulsante pieno: accanto ai campi con bordo si riconosce subito come azione */
+.form-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 3rem;
+  margin: 0;
+  padding: 0 var(--space-6);
+  border: 1px solid var(--ink);
   border-radius: 0;
-  background: none;
-  color: inherit;
+  background: var(--ink);
+  color: var(--canvas);
   font-family: inherit;
-  line-height: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   cursor: pointer;
+  transition: background-color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out);
 }
 
-button.cta[aria-disabled="true"] {
+.form-submit .icon {
+  transition: transform var(--dur-3) var(--ease-out);
+}
+
+.form-submit:hover {
+  border-color: var(--earth);
+  background: var(--earth);
+}
+
+.form-submit:hover .icon {
+  transform: translateX(4px);
+}
+
+.form-submit[aria-disabled="true"] {
   opacity: 0.55;
   cursor: progress;
 }
@@ -1127,6 +1175,11 @@ span:has(> [data-line]) {
     margin-top: var(--space-6);
   }
 
+  .page-head--contact .page-head-copy,
+  .contact-panel {
+    grid-column: 1 / -1;
+  }
+
   .inner-body {
     grid-column: 1 / -1;
   }
@@ -1166,6 +1219,7 @@ span:has(> [data-line]) {
   .card:hover .card-media img,
   .card:hover h3 .icon,
   .cta:hover .icon,
+  .form-submit:hover .icon,
   .footer-top:hover .icon {
     transform: none;
   }
