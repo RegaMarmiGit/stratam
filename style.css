@@ -855,47 +855,9 @@ button.cta[aria-disabled="true"] {
   color: var(--ink-soft);
 }
 
-/* ---------- Scheda colore ---------- */
-.detail {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  min-height: clamp(30rem, calc(100svh - var(--header-h)), 56rem);
-  background: var(--stone);
-}
-
-.detail-media {
-  position: relative;
-  overflow: hidden;
-  background: var(--line);
-}
-
-.detail-media img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.detail-copy {
-  align-self: center;
-  padding: clamp(3rem, 7vw, 7rem);
-}
-
-.detail h1 {
-  margin-top: var(--space-5);
-}
-
-.detail-copy p {
-  margin-top: var(--space-5);
-  max-width: 40ch;
-  font-size: var(--step-1);
-  color: var(--ink-soft);
-}
-
 /* ---------- Footer ---------- */
 .site-footer {
-  padding: clamp(3.5rem, 7vw, 6rem) var(--gutter) var(--space-5);
+  padding: clamp(2.25rem, 4vw, 3.5rem) var(--gutter) var(--space-3);
   background: var(--footer-bg);
   color: var(--on-earth);
   font-size: var(--step--1);
@@ -910,13 +872,15 @@ button.cta[aria-disabled="true"] {
   outline-color: var(--vein);
 }
 
+/* Logo a sinistra e link su una riga a destra, centrati sul logo.
+   Se lo spazio non basta, la riga dei link va a capo sotto il logo. */
 .footer-main {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: var(--space-7) clamp(3rem, 8vw, 8rem);
-  padding-bottom: clamp(3rem, 6vw, 5rem);
+  gap: var(--space-5) clamp(3rem, 8vw, 8rem);
+  padding-bottom: clamp(1.75rem, 3vw, 2.75rem);
 }
 
 .site-footer .logo {
@@ -932,9 +896,9 @@ button.cta[aria-disabled="true"] {
 }
 
 .footer-nav {
-  display: grid;
-  grid-template-columns: repeat(4, auto);
-  gap: var(--space-3) clamp(2rem, 4vw, 4rem);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) clamp(1.25rem, 2.6vw, 2.75rem);
 }
 
 .footer-nav a {
@@ -976,7 +940,7 @@ button.cta[aria-disabled="true"] {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  padding-top: var(--space-4);
+  padding-top: var(--space-2);
   border-top: 1px solid var(--footer-line);
   letter-spacing: 0.06em;
   color: var(--on-earth-soft);
@@ -1114,8 +1078,7 @@ span:has(> [data-line]) {
   }
 
   .hero,
-  .feature,
-  .detail {
+  .feature {
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
   }
@@ -1137,14 +1100,6 @@ span:has(> [data-line]) {
   }
 
   .feature-copy {
-    padding: var(--space-7) var(--gutter) var(--space-8);
-  }
-
-  .detail-media {
-    min-height: clamp(18rem, 70vw, 30rem);
-  }
-
-  .detail-copy {
     padding: var(--space-7) var(--gutter) var(--space-8);
   }
 
@@ -1173,10 +1128,19 @@ span:has(> [data-line]) {
   .inner-body {
     grid-column: 1 / -1;
   }
+}
+
+/* Sul telefono i link vanno in due colonne sotto il logo */
+@media (max-width: 40rem) {
+  .footer-main {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 
   .footer-nav {
+    display: grid;
     grid-template-columns: repeat(2, auto);
-    column-gap: var(--space-8);
+    gap: 0 var(--space-8);
   }
 }
 
