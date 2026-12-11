@@ -154,7 +154,7 @@
   /* Ingresso: l'immagine emerge dal basso come uno strato, poi il titolo riga per riga */
   const playIntro = () => {
     const tl = createTimeline({ defaults: { ease: 'outExpo' } });
-    const media = document.querySelector('[data-intro].hero-media, [data-intro].detail-media');
+    const media = document.querySelector('[data-intro].hero-media, [data-intro].detail-media, [data-intro].page-head-media');
     const heading = document.querySelector('[data-split]');
     const rule = document.querySelector('.rule[data-intro]');
     const rest = [...document.querySelectorAll('[data-intro]')].filter(
