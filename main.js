@@ -49,6 +49,98 @@
     });
   }
 
+  /* Modulo contatti (Web3Forms): controlli in pagina e invio senza ricaricare.
+     Senza JavaScript il modulo si invia comunque in modo classico. */
+  const form = document.querySelector('form[data-contact]');
+  if (form && window.fetch && window.FormData) {
+    const fields = [...form.querySelectorAll('input[required], textarea[required]')];
+    const button = form.querySelector('button[type="submit"]');
+    const status = form.querySelector('.form-status');
+    const SENT = 'Grazie, il tuo messaggio è stato inviato. Ti risponderemo il prima possibile.';
+    const FAILED = 'Non è stato possibile inviare il messaggio. Riprova tra qualche minuto.';
+    const TOO_MANY = 'Troppi invii in poco tempo. Riprova tra qualche minuto.';
+    const MESSAGES = {
+      nome: { missing: 'Inserisci il tuo nome.' },
+      email: { missing: 'Inserisci il tuo indirizzo email.', invalid: 'Inserisci un indirizzo email valido.' },
+      messaggio: { missing: 'Scrivi il tuo messaggio.' },
+    };
+
+    form.noValidate = true;
+
+    const setError = (field, message) => {
+      const error = document.getElementById(`${field.id}-errore`);
+      if (message) field.setAttribute('aria-invalid', 'true');
+      else field.removeAttribute('aria-invalid');
+      if (error) error.textContent = message;
+    };
+
+    const check = (field) => {
+      const texts = MESSAGES[field.name] || {};
+      let message = '';
+      if (!field.value.trim()) message = texts.missing || field.validationMessage;
+      else if (!field.validity.valid) message = texts.invalid || field.validationMessage;
+      setError(field, message);
+      return !message;
+    };
+
+    const setStatus = (text, kind = '') => {
+      status.textContent = text;
+      if (kind) status.dataset.kind = kind;
+      else delete status.dataset.kind;
+    };
+
+    fields.forEach((field) => {
+      field.addEventListener('blur', () => {
+        if (field.value) check(field);
+      });
+      field.addEventListener('input', () => {
+        if (field.hasAttribute('aria-invalid')) check(field);
+      });
+    });
+
+    // Il pulsante resta attivo (non "disabled") per non perdere il focus durante l'invio
+    let sending = false;
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (sending) return;
+      const invalid = fields.filter((field) => !check(field));
+      if (invalid.length) {
+        setStatus('');
+        invalid[0].focus();
+        return;
+      }
+
+      sending = true;
+      button.setAttribute('aria-disabled', 'true');
+      form.setAttribute('aria-busy', 'true');
+      setStatus('Invio in corso…');
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        });
+        const data = await response.json().catch(() => null);
+        if (response.ok && data && data.success) {
+          form.reset();
+          fields.forEach((field) => setError(field, ''));
+          setStatus(SENT, 'ok');
+        } else {
+          // I messaggi di Web3Forms sono in inglese: restano solo nella console
+          console.warn('Web3Forms:', response.status, data && (data.message || (data.body && data.body.message)));
+          setStatus(response.status === 429 ? TOO_MANY : FAILED, 'error');
+        }
+      } catch (error) {
+        setStatus(FAILED, 'error');
+      } finally {
+        sending = false;
+        button.removeAttribute('aria-disabled');
+        form.removeAttribute('aria-busy');
+      }
+    });
+  }
+
   if (!canAnimate) {
     root.classList.remove('motion');
     return;

@@ -34,8 +34,33 @@
       <h1 data-intro data-split>Parliamo del tuo progetto</h1>
       <span class="rule" aria-hidden="true" data-intro></span>
       <div class="inner-body" data-intro>
-        <p>I riferimenti di contatto saranno inseriti nella versione definitiva. Questa anteprima offline non invia messaggi.</p>
-        <a class="cta" href="index.html"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M17 10H3.5M8.5 5l-5 5 5 5"/></svg> Homepage</a>
+        <p>Scrivici per informazioni su colori, campioni e progetti: ti risponderemo il prima possibile.</p>
+        <form class="contact-form" action="https://api.web3forms.com/submit" method="post" data-contact>
+          <input type="hidden" name="access_key" value="ca0b5b51-7874-4876-bb63-6e042fa9397b">
+          <input type="hidden" name="subject" value="Nuovo messaggio dal sito STRATA M+">
+          <input type="hidden" name="from_name" value="Sito STRATA M+">
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden>
+          <div class="field">
+            <label for="cf-nome">Nome</label>
+            <input id="cf-nome" name="nome" type="text" autocomplete="name" maxlength="100" aria-describedby="cf-nome-errore" required>
+            <p class="field-error" id="cf-nome-errore"></p>
+          </div>
+          <div class="field">
+            <label for="cf-email">Email</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="254" spellcheck="false" aria-describedby="cf-email-errore" required>
+            <p class="field-error" id="cf-email-errore"></p>
+          </div>
+          <div class="field field--wide">
+            <label for="cf-messaggio">Messaggio</label>
+            <textarea id="cf-messaggio" name="messaggio" rows="6" maxlength="5000" aria-describedby="cf-messaggio-errore" required></textarea>
+            <p class="field-error" id="cf-messaggio-errore"></p>
+          </div>
+          <p class="form-note">Tutti i campi sono obbligatori. Il messaggio viene inoltrato via email tramite il servizio Web3Forms e i dati servono solo a rispondere alla tua richiesta.</p>
+          <div class="form-actions">
+            <button class="cta" type="submit">Invia messaggio <svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13.5M11.5 5l5 5-5 5"/></svg></button>
+            <p class="form-status" role="status"></p>
+          </div>
+        </form>
       </div>
     </section>
   </main>

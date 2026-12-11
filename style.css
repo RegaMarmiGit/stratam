@@ -46,6 +46,9 @@
   --footer-bg: #4e473b;
   --footer-line: oklch(52% 0.02 74);
   --selection: oklch(84% 0.045 74);
+  --field-line: oklch(58% 0.02 66);
+  /* bordo dei campi: contrasto 3:1 sul fondo */
+  --error: oklch(50% 0.13 32);
 
   /* Tipografia */
   --font-display: "Newsreader", Georgia, "Times New Roman", serif;
@@ -635,6 +638,140 @@ p {
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--bronze-deep);
+}
+
+/* ---------- Modulo contatti ---------- */
+.contact-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6) clamp(1.5rem, 3vw, 2.5rem);
+  max-width: 44rem;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.field {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.field--wide,
+.form-note,
+.form-actions {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  margin: 0;
+  padding: var(--space-3) 0;
+  border: 0;
+  border-bottom: 1px solid var(--field-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--step-1);
+  line-height: 1.5;
+  transition: border-color var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out);
+  /* con il focus il campo resta sotto l'header fisso, etichetta compresa */
+  scroll-margin-top: calc(var(--header-h) + 3rem);
+}
+
+.field textarea {
+  min-height: 9.5rem;
+  resize: vertical;
+}
+
+.field input:hover,
+.field textarea:hover {
+  border-bottom-color: var(--ink-soft);
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: none;
+  border-bottom-color: var(--ink);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+.field [aria-invalid="true"] {
+  border-bottom-color: var(--error);
+}
+
+.field [aria-invalid="true"]:focus-visible {
+  box-shadow: 0 1px 0 var(--error);
+}
+
+.field input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 100px var(--canvas) inset;
+  -webkit-text-fill-color: var(--ink);
+}
+
+.contact-form .field-error {
+  font-size: var(--step--1);
+  line-height: 1.4;
+  color: var(--error);
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.contact-form .form-note {
+  font-size: var(--step--1);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+}
+
+button.cta {
+  margin-top: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+button.cta[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+/* resta nel documento anche vuoto, così gli screen reader annunciano l'esito */
+.contact-form .form-status {
+  font-size: var(--step-0);
+  line-height: 1.5;
+}
+
+.form-status[data-kind="error"] {
+  color: var(--error);
+}
+
+@media (max-width: 40rem) {
+  .contact-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* ---------- Scheda colore ---------- */
