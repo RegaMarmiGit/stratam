@@ -942,6 +942,31 @@ button.cta[aria-disabled="true"] {
   color: var(--on-earth-soft);
 }
 
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-5);
+}
+
+.footer-legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--on-earth-soft);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: color var(--dur-2) var(--ease-out), text-decoration-color var(--dur-2) var(--ease-out);
+}
+
+.footer-legal a:hover,
+.footer-legal a[aria-current] {
+  color: var(--on-earth);
+  text-decoration-color: var(--bronze-light);
+}
+
 .footer-top {
   display: inline-flex;
   align-items: center;
