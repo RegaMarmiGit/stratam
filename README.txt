@@ -10,6 +10,8 @@ Modulo contatti (contatti.html), inviato tramite il servizio Web3Forms (web3form
   Incollarla in contatti.html, nel campo <input type="hidden" name="access_key" value="...">.
 - Per cambiare destinatario si genera una nuova access key con il nuovo indirizzo.
 - La chiave è pubblica per design: Web3Forms invia solo all'indirizzo collegato alla chiave.
+- privacy.html è l'informativa del modulo contatti (bozza): da far verificare a chi segue
+  la privacy aziendale prima della pubblicazione definitiva.
 
 Font e librerie inclusi localmente (nessuna richiesta esterna):
 - fonts/  Newsreader e Jost, licenza SIL Open Font License (vedi OFL-*.txt)

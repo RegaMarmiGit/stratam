@@ -758,6 +758,20 @@ button.cta[aria-disabled="true"] {
   cursor: progress;
 }
 
+.form-note a,
+.legal a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--dur-2) var(--ease-out);
+}
+
+.form-note a:hover,
+.legal a:hover {
+  text-decoration-color: var(--bronze);
+}
+
 /* resta nel documento anche vuoto, così gli screen reader annunciano l'esito */
 .contact-form .form-status {
   font-size: var(--step-0);
@@ -772,6 +786,33 @@ button.cta[aria-disabled="true"] {
   .contact-form {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* ---------- Testi legali (informativa privacy) ---------- */
+.legal h2 {
+  margin: var(--space-7) 0 var(--space-3);
+  font-size: var(--step-2);
+  line-height: 1.2;
+}
+
+.legal p + p {
+  margin-top: var(--space-4);
+}
+
+.inner-body.legal p {
+  font-size: var(--step-0);
+  line-height: 1.7;
+}
+
+.inner-body.legal .legal-lead {
+  font-size: var(--step-1);
+  line-height: 1.6;
+}
+
+.inner-body.legal .legal-date {
+  margin-top: var(--space-7);
+  font-size: var(--step--1);
+  color: var(--ink-soft);
 }
 
 /* ---------- Scheda colore ---------- */
