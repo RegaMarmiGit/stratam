@@ -579,9 +579,8 @@ p {
 }
 
 /* ---------- Pagine interne ---------- */
-/* Intestazione bassa: nome della pagina a sinistra, allineato al bordo inferiore di
-   un'immagine rettangolare a destra. Usa la stessa griglia di .inner, così il testo
-   sotto parte dal bordo dell'immagine. */
+/* Intestazione bassa (Collezioni): nome della pagina a sinistra, allineato al bordo
+   inferiore di un'immagine rettangolare a destra. */
 .page-head {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -643,33 +642,38 @@ p {
   object-fit: cover;
 }
 
-/* Senza immagine (contatti, privacy): titolo a sinistra e contenuto subito accanto,
-   così sotto il titolo non resta una colonna vuota */
+/* Tutte le altre pagine interne: il titolo a sinistra resta fermo mentre il contenuto
+   a destra scorre. Il titolo si ferma alla stessa altezza da cui parte, quindi non si
+   muove finché il contenuto non è finito. */
 .page-head--split {
+  --head-pad: clamp(3rem, 7vw, 6rem);
   row-gap: var(--space-7);
-  padding-top: clamp(3rem, 7vw, 6rem);
+  padding-top: var(--head-pad);
   padding-bottom: var(--section);
 }
 
 .page-head--split .page-head-copy {
   grid-column: 1 / span 5;
   align-self: start;
+  position: sticky;
+  top: calc(var(--header-h) + var(--head-pad));
+}
+
+/* Con l'immagine in cima al contenuto: più compatta, e titolo più largo */
+.page-head--photo {
+  --head-pad: clamp(2rem, 4vw, 3.5rem);
+}
+
+.page-head--photo .page-head-copy {
+  grid-column: 1 / span 6;
 }
 
 .page-head-body {
   grid-column: 7 / -1;
 }
 
-.inner {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(1rem, 2vw, 2rem);
-  align-content: start;
-  padding: clamp(2.5rem, 5vw, 4rem) var(--gutter) var(--section);
-}
-
 .inner-body {
-  grid-column: 7 / -1;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
 }
 
 .inner-body p {
@@ -1147,6 +1151,10 @@ span:has(> [data-line]) {
     padding-top: var(--space-7);
   }
 
+  .page-head--photo {
+    row-gap: var(--space-6);
+  }
+
   .page-head-copy {
     grid-column: 1 / -1;
   }
@@ -1161,8 +1169,20 @@ span:has(> [data-line]) {
     grid-column: 1 / -1;
   }
 
-  .inner-body {
-    grid-column: 1 / -1;
+  /* una sola colonna: il titolo scorre con il resto */
+  .page-head--split .page-head-copy {
+    position: static;
+  }
+
+  .page-head--photo .page-head-media {
+    margin-top: 0;
+  }
+}
+
+/* Finestre molto basse: il titolo fermo coprirebbe troppo spazio */
+@media (max-height: 30rem) {
+  .page-head--split .page-head-copy {
+    position: static;
   }
 }
 
