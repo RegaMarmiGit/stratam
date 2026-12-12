@@ -1186,20 +1186,6 @@ span:has(> [data-line]) {
   }
 }
 
-/* Sul telefono i link vanno in due colonne sotto il logo */
-@media (max-width: 40rem) {
-  .footer-main {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .footer-nav {
-    display: grid;
-    grid-template-columns: repeat(2, auto);
-    gap: 0 var(--space-8);
-  }
-}
-
 @media (max-width: 25rem) {
   .cards {
     gap: var(--space-5) var(--space-3);
