@@ -14,6 +14,6 @@ Modulo contatti (contatti.html), inviato tramite il servizio Web3Forms (web3form
   la privacy aziendale prima della pubblicazione definitiva.
 
 Font e librerie inclusi localmente (nessuna richiesta esterna):
-- fonts/  Newsreader e Jost, licenza SIL Open Font License (vedi OFL-*.txt)
+- fonts/  Montserrat (titoli) e Jost (testi), licenza SIL Open Font License (vedi OFL-*.txt)
 - vendor/ anime.js v5.0.1, licenza MIT (vedi anime-LICENSE.md)
 Le animazioni si disattivano automaticamente se il sistema richiede "riduci movimento".
