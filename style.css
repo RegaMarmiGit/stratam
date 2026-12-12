@@ -595,7 +595,7 @@ p {
 }
 
 .page-head h1 {
-  font-size: clamp(3.5rem, 5.6vw + 1rem, 8.5rem);
+  font-size: clamp(3rem, 4.8vw + 0.9rem, 7.25rem);
   font-weight: 350;
   line-height: 0.98;
   letter-spacing: -0.025em;
@@ -643,13 +643,21 @@ p {
   object-fit: cover;
 }
 
-/* Senza immagine (informativa privacy, contatti) */
-.page-head--plain {
+/* Senza immagine (contatti, privacy): titolo a sinistra e contenuto subito accanto,
+   così sotto il titolo non resta una colonna vuota */
+.page-head--split {
+  row-gap: var(--space-7);
   padding-top: clamp(3rem, 7vw, 6rem);
+  padding-bottom: var(--section);
 }
 
-.page-head--plain .page-head-copy {
-  grid-column: 1 / -1;
+.page-head--split .page-head-copy {
+  grid-column: 1 / span 5;
+  align-self: start;
+}
+
+.page-head-body {
+  grid-column: 7 / -1;
 }
 
 .inner {
@@ -658,10 +666,6 @@ p {
   column-gap: clamp(1rem, 2vw, 2rem);
   align-content: start;
   padding: clamp(2.5rem, 5vw, 4rem) var(--gutter) var(--section);
-}
-
-.page-head--plain + .inner {
-  padding-top: clamp(3.5rem, 7vw, 6rem);
 }
 
 .inner-body {
@@ -684,28 +688,11 @@ p {
 }
 
 /* ---------- Modulo contatti ---------- */
-/* Contatti: titolo e testo a sinistra; il modulo parte subito accanto,
-   così sotto il titolo non resta una colonna vuota */
-.page-head--contact {
-  row-gap: var(--space-7);
-  padding-top: clamp(3rem, 7vw, 6rem);
-  padding-bottom: var(--section);
-}
-
-.page-head--contact .page-head-copy {
-  grid-column: 1 / span 5;
-  align-self: start;
-}
-
 .contact-text {
   max-width: 34ch;
   margin-top: var(--space-5);
   font-size: var(--step-1);
   line-height: 1.6;
-}
-
-.contact-panel {
-  grid-column: 7 / -1;
 }
 
 .contact-form {
@@ -889,20 +876,14 @@ p {
   margin-top: var(--space-4);
 }
 
-.inner-body.legal p {
+.legal p {
   font-size: var(--step-0);
   line-height: 1.7;
 }
 
-.inner-body.legal .legal-lead {
+.legal .legal-lead {
   font-size: var(--step-1);
   line-height: 1.6;
-}
-
-.inner-body.legal .legal-date {
-  margin-top: var(--space-7);
-  font-size: var(--step--1);
-  color: var(--ink-soft);
 }
 
 /* ---------- Footer ---------- */
@@ -1175,8 +1156,8 @@ span:has(> [data-line]) {
     margin-top: var(--space-6);
   }
 
-  .page-head--contact .page-head-copy,
-  .contact-panel {
+  .page-head--split .page-head-copy,
+  .page-head-body {
     grid-column: 1 / -1;
   }
 
