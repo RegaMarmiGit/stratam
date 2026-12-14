@@ -212,36 +212,15 @@ p {
 }
 
 /* ---------- Logo ---------- */
+/* Logo ufficiale in SVG (assets/logo.svg; logo-light.svg per il footer scuro) */
 .logo {
-  display: inline-block;
-  text-align: center;
-  font-family: var(--font-sans);
-  font-size: clamp(1.375rem, 1.1vw + 1rem, 2rem);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: 0.24em;
-  white-space: nowrap;
-}
-
-/* Il tracking dopo l'ultima lettera di ciascuna riga viene annullato,
-   così il logo occupa solo la larghezza visibile del testo. */
-.logo b {
-  color: var(--bronze);
-  font-weight: 500;
-  margin-right: -0.24em;
-}
-
-/* "MINERAL SURFACES" è largo esattamente quanto "STRATA M+": corpo e
-   tracking sono in em del logo, quindi la proporzione resta identica
-   a ogni dimensione. Valori calcolati sulle metriche di Jost. */
-.logo small {
   display: block;
-  margin-top: 0.35em;
-  margin-right: -0.691em;
-  font-size: 0.35em;
-  font-weight: 450;
-  line-height: 1;
-  letter-spacing: 0.691em;
+  flex-shrink: 0;
+}
+
+.logo img {
+  width: auto;
+  height: clamp(2.125rem, 1.6vw + 1.5rem, 2.875rem);
 }
 
 /* ---------- Header ---------- */
@@ -560,24 +539,11 @@ p {
 
 .wordmark {
   margin-top: var(--space-5);
-  font-family: var(--font-sans);
-  font-size: clamp(2.25rem, 3.2vw + 1rem, 4.25rem);
-  font-weight: 300;
-  line-height: 1.05;
-  letter-spacing: 0.2em;
-  white-space: nowrap;
 }
 
-.wordmark b {
-  color: var(--bronze-deep);
-  font-weight: 400;
-}
-
-.feature-copy p {
-  margin-top: var(--space-3);
-  font-family: var(--font-display);
-  font-size: var(--step-2);
-  color: var(--ink-soft);
+.wordmark img {
+  width: min(100%, clamp(16rem, 26vw + 6rem, 30rem));
+  height: auto;
 }
 
 /* ---------- Pagine interne ---------- */
@@ -922,18 +888,6 @@ p {
   padding-bottom: clamp(1.75rem, 3vw, 2.75rem);
 }
 
-.site-footer .logo {
-  font-size: clamp(1.5rem, 1.1vw + 1.05rem, 2rem);
-}
-
-.site-footer .logo b {
-  color: var(--bronze-light);
-}
-
-.site-footer .logo small {
-  color: var(--on-earth-soft);
-}
-
 .footer-nav {
   display: flex;
   flex-wrap: wrap;
@@ -1198,10 +1152,6 @@ span:has(> [data-line]) {
   .card h3 {
     gap: var(--space-2);
     font-size: 1rem;
-  }
-
-  .wordmark {
-    letter-spacing: 0.14em;
   }
 }
 
