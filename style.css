@@ -223,6 +223,11 @@ p {
   height: clamp(2.125rem, 1.6vw + 1.5rem, 2.875rem);
 }
 
+/* nell'header il logo è un po' più grande che nel footer */
+.site-header .logo img {
+  height: clamp(2.375rem, 1.8vw + 1.7rem, 3.1875rem);
+}
+
 /* ---------- Header ---------- */
 .site-header {
   position: sticky;
